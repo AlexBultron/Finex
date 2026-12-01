@@ -49,15 +49,17 @@
 
 .lc-result{overflow:hidden;color:#fff;border:0;background:linear-gradient(140deg,#0b3326,#14614a 62%,#2f8f6e);isolation:isolate;animation-delay:.25s}
 .lc-result-glow{
-  animation: lcGlow 4s ease-in-out infinite;
-  will-change: opacity, transform;
+  position:absolute;z-index:-1;pointer-events:none;
+  right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(154,240,203,.9) 0%,rgba(93,185,150,.4) 42%,transparent 70%);
+  filter:blur(34px);
+  opacity:.5;
+  animation:lcGlow 8s ease-in-out infinite;
+  will-change:transform,opacity;
 }
 @keyframes lcGlow{
-  0%,100%{ opacity:.45; transform:scale(.96); }
-  50%{ opacity:.75; transform:scale(1.04); }
-}
-@media (prefers-reduced-motion: reduce){
-  .lc-result-glow{ animation:none; opacity:.6; }
+  0%,100%{opacity:.38;transform:translate3d(0,0,0) scale(.94)}
+  50%{opacity:.68;transform:translate3d(-22px,16px,0) scale(1.07)}
 }
 .lc-result::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.14) 50%,transparent 62%);transform:translateX(-120%);animation:lcSweep 6s ease-in-out 1s infinite}
 .lc-result-label{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#bff0da}
@@ -158,7 +160,10 @@ i.int{background:var(--lc-deep)}
   .lc-note{flex-direction:column;padding:18px 16px}
   .lc-cta{width:100%;justify-content:center}
 }
-@media(prefers-reduced-motion:reduce){.lc *,.lc *::before,.lc *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+  .lc *,.lc *::before,.lc *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .lc-result-glow{animation:none!important;opacity:.55;transform:none}
+}
 
 
 /* ===== Payment frequency ===== */
