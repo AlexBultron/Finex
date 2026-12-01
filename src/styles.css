@@ -1003,3 +1003,52 @@ footer.sf{--ink:#0a2118;--ink2:#3d5a4d;position:relative;display:block;width:100
   .hero{--cg-gap:-74px}
   .hero .tunnel-gallery,.hero .gallery-shell{margin-top:var(--cg-gap)}
 }
+
+/* ===== Nav v3: full menu at the top, compact glass bar + burger when scrolled ===== */
+.topbar .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topbar .nav-collapse{display:flex;align-items:center;flex:1;min-width:0}
+.topbar .nav-menu{display:flex;position:static;flex-direction:row;align-items:center;gap:34px;margin:0 auto;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.topbar .nav-link{width:auto;white-space:nowrap}
+.topbar .nav-right{display:flex;align-items:center;gap:20px}
+.topbar .nav-right .signup{white-space:nowrap}
+.topbar .mobile-toggle{display:none!important;align-items:center;justify-content:center;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:#171717;cursor:pointer;transition:background .2s}
+.topbar .mobile-toggle:hover{background:rgba(93,185,150,.16)}
+.topbar .mobile-toggle:focus-visible{outline:3px solid rgba(93,185,150,.5);outline-offset:2px}
+
+/* compact = scrolled, or a narrow screen: logo + burger, the menu opens as a panel */
+.topbar.compact .mobile-toggle{display:inline-flex!important;margin-left:auto}
+.topbar.compact .nav-collapse{position:absolute;top:calc(100% + 10px);right:10px;z-index:5;width:min(360px,calc(100vw - 20px));flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:14px;border-radius:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.68));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 54px rgba(20,45,38,.22),inset 0 1.5px 0 rgba(255,255,255,.95);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.97);transform-origin:top right;
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}
+.topbar.compact.menu-open .nav-collapse{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.topbar.compact .nav-menu{flex-direction:column;align-items:stretch;gap:2px;margin:0}
+.topbar.compact .nav-link{width:100%;justify-content:space-between;padding:13px 12px;border-radius:14px;font-size:15px;font-weight:600;color:#26332e}
+.topbar.compact .nav-link:hover,.topbar.compact .nav-link.active{background:rgba(93,185,150,.14);color:#0f2f25}
+.topbar.compact .nav-dropdown{width:100%}
+.topbar.compact .dropdown-panel{position:static;display:none;min-width:0;margin:2px 0 6px;padding:6px;border:0;border-radius:14px;background:rgba(93,185,150,.1);box-shadow:none;opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:none}
+.topbar.compact .dropdown-panel::before{display:none}
+.topbar.compact .nav-dropdown.open .dropdown-panel{display:grid}
+.topbar.compact .dropdown-panel a{padding:11px 12px;font-size:14px}
+.topbar.compact .nav-right{justify-content:space-between;margin-top:6px;padding:14px 6px 2px;border-top:1px solid rgba(15,47,37,.1)}
+
+/* scrolled: centered logo, burger at the right end, liquid-glass bar */
+.topbar.scrolled .nav-inner{isolation:isolate;justify-content:center;padding:0 64px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:transparent;animation:none}
+.topbar.scrolled .nav-inner::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) 130% 0/260% 100% no-repeat,linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 55%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.05);backdrop-filter:blur(18px) saturate(190%) brightness(1.05);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 36px rgba(20,45,38,.13),0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(255,255,255,.35) inset,0 0 26px rgba(93,185,150,.10) inset;
+  animation:glassSheen 7s ease-in-out 1s infinite}
+.topbar.scrolled .mobile-toggle{position:absolute;right:9px;top:50%;margin:0;transform:translateY(-50%)}
+.topbar.scrolled .nav-collapse{right:0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar.scrolled .nav-inner::before{background:rgba(255,255,255,.92)}
+  .topbar.compact .nav-collapse{background:rgba(255,255,255,.97)}
+}
+@media(max-width:900px){.topbar .nav-inner{padding-left:22px;padding-right:12px}.topbar.scrolled .nav-inner{padding:0 56px}}
+@media(prefers-reduced-motion:reduce){.topbar.scrolled .nav-inner::before{animation:none}.topbar.compact .nav-collapse{transition:none}}
+
+/* social logos in #5db996 */
+.social-fb,.social-ig{color:#5db996}
+.nav-right .social-buttons{gap:20px}
